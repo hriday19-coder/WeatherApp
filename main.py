@@ -9,15 +9,20 @@ URL = "https://api.openweathermap.org/data/2.5/weather"
 PAGE = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Weather App</title>
 <style>
-body{margin:0;min-height:100vh;font-family:Verdana,sans-serif;background:#cfe6f5;color:#10283d}
-main{max-width:420px;margin:0 auto;padding:40px 20px}
-form{display:flex;gap:8px}
-input,button{padding:12px;font:inherit;border:2px solid #10283d;border-radius:6px}
-input{flex:1;min-width:0}button{background:#10283d;color:#fff;cursor:pointer}
-#temp{font-size:80px;font-weight:bold;margin:24px 0 0}
+:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--mute:#6b6b6b;--line:#d9d9d9}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--mute:#999;--line:#3a3a3a}}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:360px;margin:0 auto;padding:18vh 24px}
+h1{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 24px}
+form{display:flex;gap:12px;border-bottom:1px solid var(--line)}
+input,button{font:inherit;background:none;border:0;padding:10px 0;color:var(--fg)}
+input{flex:1;min-width:0}button{cursor:pointer;color:var(--mute)}
+form:focus-within{border-color:var(--fg)}button:focus-visible{outline:2px solid var(--fg)}
+#temp{font-size:88px;font-weight:200;margin:40px 0 0}
+#info{color:var(--mute);line-height:1.6;margin:8px 0}
 </style>
 <main><h1>Weather App</h1>
-<form id="f"><input id="city" aria-label="City name" placeholder="City, e.g. Bareilly" required><button>Search</button></form>
+<form id="f"><input id="city" aria-label="City name" placeholder="City" required><button>Search</button></form>
 <p id="temp" role="status"></p><p id="info"></p></main>
 <script>
 const $ = id => document.getElementById(id);
